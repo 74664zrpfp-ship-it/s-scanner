@@ -1,0 +1,14 @@
+name: IPA bauen
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen && xcodegen
+      - run: xcodebuild -project StarkScan.xcodeproj -target StarkScan -configuration Release -sdk iphoneos SYMROOT="$PWD/build" CODE_SIGNING_ALLOWED=NO build
+      - run: mkdir Payload && cp -R build/Release-iphoneos/StarkScan.app Payload/ && zip -r StarkScan.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: StarkScan-ipa
+          path: StarkScan.ipa
