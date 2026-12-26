@@ -1,0 +1,20 @@
+name: StarkScan
+options:
+  bundleIdPrefix: de.starkscan
+targets:
+  StarkScan:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources: [Sources]
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: STARK SCAN
+        NSCameraUsageDescription: Kamera und LiDAR werden zum Scannen benötigt.
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+    settings:
+      TARGETED_DEVICE_FAMILY: "1"
