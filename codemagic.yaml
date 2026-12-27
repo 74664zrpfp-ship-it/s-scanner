@@ -1,0 +1,16 @@
+workflows:
+  ios:
+    name: STARK SCAN IPA
+    instance_type: mac_mini_m2
+    max_build_duration: 20
+    environment:
+      xcode: latest
+    scripts:
+      - name: Projekt erzeugen
+        script: brew install xcodegen && xcodegen
+      - name: App bauen
+        script: xcodebuild -project StarkScan.xcodeproj -target StarkScan -configuration Release -sdk iphoneos SYMROOT="$PWD/build" CODE_SIGNING_ALLOWED=NO build
+      - name: IPA packen
+        script: mkdir Payload && cp -R build/Release-iphoneos/StarkScan.app Payload/ && zip -r StarkScan.ipa Payload
+    artifacts:
+      - StarkScan.ipa
