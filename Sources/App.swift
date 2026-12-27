@@ -4,7 +4,7 @@ import ModelIO
 
 @main
 struct StarkScanApp: App {
-    var body: some SwiftUI.Scene { WindowGroup { ContentView().preferredColorScheme(.dark) } }
+        var body: some SwiftUI.Scene { WindowGroup { StartView().preferredColorScheme(.dark) } } 
 }
 
 @MainActor
@@ -50,7 +50,7 @@ struct ContentView: View {
             }
             Button("Abbrechen") { session.cancel(); self.session = nil }
         } else if progress == nil {
-            if let result { ShareLink("OBJ teilen", item: result) }
+            if let result { NavigationLink("In 3D ansehen") { ViewerView(url: result) } }
             Button("Neuer Scan") { start() }
         }
     }
