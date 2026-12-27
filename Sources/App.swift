@@ -5,7 +5,7 @@ import Combine
 
 @main
 struct StarkScanApp: App {
-    var body: some Scene { WindowGroup { ContentView().preferredColorScheme(.dark) } }
+    var body: some SwiftUI.Scene { WindowGroup { ContentView().preferredColorScheme(.dark) } }
 }
 
 @MainActor final class Scanner: ObservableObject {
