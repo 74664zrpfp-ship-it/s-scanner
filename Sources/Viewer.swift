@@ -42,12 +42,23 @@ struct ViewerView: View {
     @State private var target = SCNVector3Zero
     @State private var info = "Lade Modell …"
     @State private var loaded = false
+    @State private var holder = SCNNode()
+    @State private var percent = 100.0
 
     var body: some View {
         VStack(spacing: 8) {
             if loaded { SceneBox(scene: scene, camera: camera, target: target) }
             else { Spacer() }
             Text(info).font(.footnote.monospacedDigit()).multilineTextAlignment(.center)
+            HStack {
+                Slider(value: $percent, in: 10...200, step: 5)
+                Text("\(Int(percent)) %").font(.footnote.monospacedDigit()).frame(width: 52, alignment: .trailing)
+            }
+            .padding(.horizontal)
+            .onChange(of: percent) { _, value in
+                let s = Float(value / 100)
+                holder.scale = SCNVector3(s, s, s)
+            }
             ShareLink("OBJ teilen", item: url)
         }
         .padding(.bottom)
@@ -71,7 +82,8 @@ struct ViewerView: View {
         let w = hi.x - lo.x, h = hi.y - lo.y, d = hi.z - lo.z
         // mittig auf den Boden stellen
         model.position = SCNVector3(-(lo.x + hi.x) / 2, -lo.y, -(lo.z + hi.z) / 2)
-        scene.rootNode.addChildNode(model)
+        holder.addChildNode(model)
+        scene.rootNode.addChildNode(holder)
         scene.background.contents = UIColor(white: 0.09, alpha: 1)
 
         let big = max(w, h, d, 0.05)
