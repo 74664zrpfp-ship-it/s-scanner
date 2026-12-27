@@ -1,13 +1,14 @@
 import SwiftUI
 import RealityKit
 import ARKit
+import Combine
 
 @main
 struct StarkScanApp: App {
     var body: some Scene { WindowGroup { ContentView().preferredColorScheme(.dark) } }
 }
 
-final class Scanner: ObservableObject {
+@MainActor final class Scanner: ObservableObject {
     let view = ARView(frame: .zero)
     @Published var running = false
     @Published var started = false
