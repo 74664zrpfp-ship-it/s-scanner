@@ -14,6 +14,7 @@ struct ContentView: View {
     @State private var progress: Double?
     @State private var result: URL?
     @State private var pass = 1
+    @State private var flipping = false
 
     var body: some View {
         ZStack {
@@ -43,6 +44,15 @@ struct ContentView: View {
                     message = "Langsam einmal herum, dann höher und noch einmal."
                     session.startCapturing()
                 }
+            case .capturing where flipping:
+                Button("Umgelegt, weiter") {
+                    // Umlegen nur bei pausierter Aufnahme aufrufen, danach fortsetzen
+                    flipping = false
+                    pass += 1
+                    message = "Kreuz wieder auf das Objekt richten."
+                    session.beginNewScanPassAfterFlip()
+                    session.resume()
+                }
             case .capturing:
                 Text("Durchgang \(pass) · \(session.numberOfShotsTaken) Fotos")
                 if session.userCompletedScanPass {
@@ -50,9 +60,9 @@ struct ContentView: View {
                         .font(.footnote).multilineTextAlignment(.center)
                 }
                 Button("Objekt umlegen") {
-                    pass += 1
-                    message = "Auf eine andere Seite legen, dann Kreuz wieder auf das Objekt richten."
-                    session.beginNewScanPassAfterFlip()
+                    session.pause()
+                    flipping = true
+                    message = "Objekt auf eine andere Seite legen, dann weiter."
                 }
                 Button("Neue Runde ohne Umlegen") {
                     pass += 1
@@ -87,6 +97,7 @@ struct ContentView: View {
         capture.start(imagesDirectory: images)
         session = capture
         pass = 1
+        flipping = false
         result = nil
         message = "Kreuz auf das Objekt richten."
         Task {
