@@ -14,7 +14,7 @@ struct StartView: View {
                 Image(systemName: "cube.transparent").font(.system(size: 72)).foregroundStyle(.orange)
                 Text("STARK SCAN").font(.system(size: 42, weight: .bold, design: .rounded)).tracking(4)
                 Text("created by MH").foregroundStyle(.secondary)
-                Text("Version 5").font(.footnote).foregroundStyle(.secondary)
+                Text("Version 6").font(.footnote).foregroundStyle(.secondary)
                 Spacer()
                 NavigationLink("Scannen") { ContentView() }
                     .buttonStyle(.borderedProminent)
