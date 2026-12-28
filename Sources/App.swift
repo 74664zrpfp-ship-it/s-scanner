@@ -13,6 +13,7 @@ struct ContentView: View {
     @State private var message = "Objekt frei hinstellen, dann Neuer Scan."
     @State private var progress: Double?
     @State private var result: URL?
+    @State private var pass = 1
 
     var body: some View {
         ZStack {
@@ -43,7 +44,21 @@ struct ContentView: View {
                     session.startCapturing()
                 }
             case .capturing:
-                Text("\(session.numberOfShotsTaken) Fotos")
+                Text("Durchgang \(pass) · \(session.numberOfShotsTaken) Fotos")
+                if session.userCompletedScanPass {
+                    Text("Runde komplett. Jetzt umlegen, neue Runde oder Fertig.")
+                        .font(.footnote).multilineTextAlignment(.center)
+                }
+                Button("Objekt umlegen") {
+                    pass += 1
+                    message = "Auf eine andere Seite legen, dann Kreuz wieder auf das Objekt richten."
+                    session.beginNewScanPassAfterFlip()
+                }
+                Button("Neue Runde ohne Umlegen") {
+                    pass += 1
+                    message = "Noch eine Runde, diesmal höher oder tiefer."
+                    session.beginNewScanPass()
+                }
                 Button("Fertig") { session.finish() }.disabled(session.numberOfShotsTaken < 20)
             default:
                 ProgressView()
@@ -71,6 +86,7 @@ struct ContentView: View {
         let capture = ObjectCaptureSession()
         capture.start(imagesDirectory: images)
         session = capture
+        pass = 1
         result = nil
         message = "Kreuz auf das Objekt richten."
         Task {
