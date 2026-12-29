@@ -22,7 +22,7 @@ struct ContentView: View {
                 ObjectCaptureView(session: session).ignoresSafeArea()
             }
             VStack(spacing: 12) {
-                Text("STARK SCAN").font(.headline)
+                Text("ORBIT SCAN").font(.headline)
                 Text(message).font(.footnote).multilineTextAlignment(.center)
                 Spacer()
                 if let progress { ProgressView(value: progress) }

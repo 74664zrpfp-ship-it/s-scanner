@@ -12,13 +12,15 @@ struct StartView: View {
             VStack(spacing: 16) {
                 Spacer()
                 Image(systemName: "cube.transparent").font(.system(size: 72)).foregroundStyle(.orange)
-                Text("STARK SCAN").font(.system(size: 42, weight: .bold, design: .rounded)).tracking(4)
+                Text("ORBIT SCAN").font(.system(size: 42, weight: .bold, design: .rounded)).tracking(4)
                 Text("created by MH").foregroundStyle(.secondary)
-                Text("Version 6.1").font(.footnote).foregroundStyle(.secondary)
+                Text("Version 7").font(.footnote).foregroundStyle(.secondary)
                 Spacer()
                 NavigationLink("Scannen") { ContentView() }
                     .buttonStyle(.borderedProminent)
                 Button(calibrated ? "Neu kalibrieren" : "App kalibrieren") { showCalibration = true }
+                    .buttonStyle(.bordered)
+                NavigationLink("Anleitung") { GuideView() }
                     .buttonStyle(.bordered)
                 if let latest {
                     NavigationLink("Letzten Scan ansehen") { ViewerView(url: latest) }
@@ -43,6 +45,34 @@ struct StartView: View {
         // Namen enthalten den Zeitstempel, der letzte ist der neueste
         return files.filter { $0.pathExtension == "obj" }
             .max { $0.lastPathComponent < $1.lastPathComponent }
+    }
+}
+
+struct GuideView: View {
+    var body: some View {
+        List {
+            Section("Vorbereiten") {
+                Text("Objekt frei hinstellen, am besten auf eine gemusterte Unterlage wie Zeitungspapier.")
+                Text("Helles, gleichmäßiges Licht, auch von den Seiten.")
+                Text("Glänzende, durchsichtige oder einfarbige Flächen werden schlecht erfasst. Kreppband kann helfen.")
+            }
+            Section("Scannen") {
+                Text("„Neuer Scan“, Kreuz auf das Objekt richten und „Objekt erfassen“ tippen.")
+                Text("Prüfen, ob der Rahmen das Objekt umschließt, dann „Aufnahme starten“.")
+                Text("Nah dran bleiben (etwa 30 bis 60 cm) und langsam herumgehen.")
+                Text("Eine Runde tief, eine schräg von oben.")
+            }
+            Section("Weitere Durchgänge") {
+                Text("„Objekt umlegen“: Auf eine andere Seite legen, „Umgelegt, weiter“ tippen und neu erfassen.")
+                Text("„Neue Runde ohne Umlegen“: Noch einmal aus anderer Höhe.")
+                Text("Nicht in der Hand halten, sonst kommen die Finger mit ins Modell.")
+            }
+            Section("Abschließen") {
+                Text("Ab 20 Fotos „Fertig“ tippen und die App während der Berechnung offen lassen.")
+                Text("Zum Messen in der 3D-Ansicht „Messen“ wählen und zwei Punkte antippen.")
+            }
+        }
+        .navigationTitle("Anleitung")
     }
 }
 

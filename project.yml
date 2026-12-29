@@ -10,7 +10,7 @@ targets:
     info:
       path: Info.plist
       properties:
-        CFBundleDisplayName: STARK SCAN
+        CFBundleDisplayName: Orbit Scan
         NSCameraUsageDescription: Kamera und LiDAR werden zum Scannen benötigt.
         UIFileSharingEnabled: true
         LSSupportsOpeningDocumentsInPlace: true
@@ -18,3 +18,4 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
     settings:
       TARGETED_DEVICE_FAMILY: "1"
+      ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
